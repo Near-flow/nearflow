@@ -28,7 +28,7 @@ pub fn create_schema(state: StreamState) -> AppSchema {
 
 /// GraphQL query handler
 pub async fn graphql_handler(
-    schema: axum::extract::Extension<AppSchema>,
+    axum::extract::Extension(schema): axum::extract::Extension<AppSchema>,
     req: GraphQLRequest,
 ) -> GraphQLResponse {
     schema.execute(req.into_inner()).await.into()

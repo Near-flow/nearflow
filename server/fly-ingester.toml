@@ -1,0 +1,15 @@
+app = "nearflow-ingester"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  MODE = "ingester"
+  NEARDATA_BASE = "https://mainnet.neardata.xyz"
+  POLL_RETRY_MS = "1000"
+  RUST_LOG = "info"
+
+# Ingester doesn't need HTTP services, but we'll keep it simple
+# It just needs to run and connect to Redis
+

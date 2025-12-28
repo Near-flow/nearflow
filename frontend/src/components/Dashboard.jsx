@@ -11,6 +11,7 @@ import {
   Legend,
   Filler
 } from 'chart.js'
+import { API_ENDPOINTS } from '../config'
 
 ChartJS.register(
   CategoryScale,
@@ -100,7 +101,7 @@ function Dashboard() {
   }
 
   useEffect(() => {
-    const eventSource = new EventSource('/api/stream')
+    const eventSource = new EventSource(API_ENDPOINTS.stream)
     eventSourceRef.current = eventSource
 
     eventSource.addEventListener('block', (event) => {
@@ -244,8 +245,8 @@ function Dashboard() {
               <div className="bg-black/30 rounded p-3">
                 <p className="text-sm text-gray-300 mb-2">
                   <span className="text-blue-400 font-semibold">GraphQL Playground:</span>{' '}
-                  <a href="http://localhost:8080/api/graphiql" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline cursor-pointer">
-                    http://localhost:8080/api/graphiql
+                  <a href={API_ENDPOINTS.graphiql} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline cursor-pointer">
+                    {API_ENDPOINTS.graphiql}
                   </a>
                 </p>
               </div>

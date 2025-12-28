@@ -129,22 +129,20 @@ async fn run_server(
     let stream_state = StreamState::new(redis_conn);
 
     // Create GraphQL schema
-    // Temporarily disabled
-    // let schema = create_schema(stream_state.clone());
+    let schema = create_schema(stream_state.clone());
 
     // Build router
     let app = Router::new()
         .route("/api/stream", get(stream_handler))
         .route("/api/healthz", get(health_handler))
-        // Temporarily disabled due to version conflicts
-        // .route("/api/ws", axum::routing::get(websocket_handler))
-        // .route("/api/graphql", axum::routing::post(graphql_handler))
-        // .route("/api/graphiql", axum::routing::get(|| async {
-        //     axum::response::Html(async_graphql::http::playground_source(
-        //         async_graphql::http::GraphQLPlaygroundConfig::new("/api/graphql")
-        //     ))
-        // }))
-        // .layer(axum::extract::Extension(schema))
+        .route("/api/ws", axum::routing::get(websocket_handler))
+        .route("/api/graphql", axum::routing::post(graphql_handler))
+        .route("/api/graphiql", axum::routing::get(|| async {
+            axum::response::Html(async_graphql::http::playground_source(
+                async_graphql::http::GraphQLPlaygroundConfig::new("/api/graphql")
+            ))
+        }))
+        .layer(axum::extract::Extension(schema))
         .layer(
             CorsLayer::new()
                 .allow_origin(Any)

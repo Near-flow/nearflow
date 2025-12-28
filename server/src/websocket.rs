@@ -114,7 +114,8 @@ async fn handle_socket(
                             WsMessage::Ping => {
                                 let _ = msg_tx_for_receiver.send(axum::extract::ws::Message::Text(
                                     serde_json::to_string(&WsMessage::Pong)
-                                        .unwrap_or_else(|_| "{}".to_string()),
+                                        .unwrap_or_else(|_| "{}".to_string())
+                                        .into(),
                                 ));
                             }
                             WsMessage::SubscriptionUpdate { filters } => {
@@ -172,7 +173,7 @@ async fn handle_socket(
                         };
 
                         let _ = msg_tx.send(axum::extract::ws::Message::Text(
-                            serde_json::to_string(&msg).unwrap_or_else(|_| "{}".to_string()),
+                            serde_json::to_string(&msg).unwrap_or_else(|_| "{}".to_string()).into(),
                         ));
                     }
                 }
@@ -183,7 +184,7 @@ async fn handle_socket(
                     message: format!("Failed to get catch-up blocks: {}", e),
                 };
                 let _ = msg_tx.send(axum::extract::ws::Message::Text(
-                    serde_json::to_string(&error_msg).unwrap_or_else(|_| "{}".to_string()),
+                    serde_json::to_string(&error_msg).unwrap_or_else(|_| "{}".to_string()).into(),
                 ));
                 return;
             }
@@ -261,7 +262,8 @@ async fn handle_socket(
 
                                         let _ = msg_tx.send(axum::extract::ws::Message::Text(
                                             serde_json::to_string(&msg)
-                                                .unwrap_or_else(|_| "{}".to_string()),
+                                                .unwrap_or_else(|_| "{}".to_string())
+                                                .into(),
                                         ));
                                     }
                                 }

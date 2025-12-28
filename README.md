@@ -11,6 +11,8 @@ docker compose down  # Clean up existing containers (if any)
 docker compose up -d redis ingester backend
 ```
 - Backend API: http://localhost:8080
+- Frontend (Production): https://nearflow-frontend.pages.dev
+- Backend API (Production): https://nearflow-backend.fly.dev
 
 **Run separately (Development):**
 
@@ -36,16 +38,48 @@ npm run dev
 ```
 Frontend runs on http://localhost:5173 (Vite default)
 
+## Deployment
+
+**Frontend (Cloudflare Pages):**
+
+The frontend is deployed to Cloudflare Pages. 
+
+**Live URL:** https://nearflow-frontend.pages.dev
+
+**Deploy manually:**
+```bash
+cd frontend
+# First, authenticate with Cloudflare (opens browser)
+npx wrangler login
+
+# Build and deploy
+npm run deploy
+# Or use the production script
+npm run deploy:prod
+```
+
+**Environment Variables:**
+- Set `VITE_API_URL` in Cloudflare Pages dashboard if your backend URL differs from the default (`https://nearflow-backend.fly.dev`)
+
 ## API Usage
 
 **Stream blocks (SSE):**
 ```bash
+# Local development
 curl -N http://localhost:8080/api/stream
+
+# Production
+curl -N https://nearflow-backend.fly.dev/api/stream
 ```
 
 **JavaScript:**
 ```javascript
+// Local development
 const eventSource = new EventSource("http://localhost:8080/api/stream")
+
+// Production (using deployed backend)
+const eventSource = new EventSource("https://nearflow-backend.fly.dev/api/stream")
+
 eventSource.addEventListener("block", (event) => {
   const block = JSON.parse(event.data)
   console.log("Block", event.lastEventId, block)
@@ -54,7 +88,11 @@ eventSource.addEventListener("block", (event) => {
 
 **Resume from block height:**
 ```bash
+# Local development
 curl -N "http://localhost:8080/api/stream?from_height=170727400"
+
+# Production
+curl -N "https://nearflow-backend.fly.dev/api/stream?from_height=170727400"
 ```
 
 ## API Endpoints

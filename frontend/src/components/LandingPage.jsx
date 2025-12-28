@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+import { API_ENDPOINTS } from '../config'
 
 function LandingPage() {
   useEffect(() => {
@@ -81,12 +82,12 @@ function LandingPage() {
           <div className="space-y-4 max-w-4xl mx-auto">
             <CodeBlock
               title="cURL"
-              code="curl -N http://localhost:8080/api/stream"
+              code={`curl -N ${API_ENDPOINTS.stream}`}
               delay="0"
             />
             <CodeBlock
               title="JavaScript / TypeScript"
-              code={`const eventSource = new EventSource("http://localhost:8080/api/stream")
+              code={`const eventSource = new EventSource("${API_ENDPOINTS.stream}")
 
 eventSource.addEventListener("block", (event) => {
   const block = JSON.parse(event.data)
