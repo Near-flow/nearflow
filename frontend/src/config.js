@@ -1,5 +1,5 @@
 // API Configuration
-export const API_URL = import.meta.env.VITE_API_URL || 'https://nearflow-backend.fly.dev'
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 export const API_ENDPOINTS = {
   stream: `${API_URL}/api/stream`,
